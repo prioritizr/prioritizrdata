@@ -1,5 +1,5 @@
-# For help debugging build failures open an issue on the RStudio community with the 'github-actions' tag.
-# https://community.rstudio.com/new-topic?category=Package%20development&tags=github-actions
+name: macOS
+
 on:
   schedule:
     - cron: 0 0 * * 1 # schedule to run at midnight on Monday each week
@@ -11,8 +11,6 @@ on:
     branches:
       - main
       - master
-
-name: macOS
 
 jobs:
   R-CMD-check:
@@ -46,19 +44,36 @@ jobs:
 
       - name: Install system dependencies
         run: |
-          brew install gmp
-          brew install mpfr
-          brew install automake
+          brew install pkg-config
+          brew install proj
+          brew install geos
           brew install gdal
+          brew install cbc
+          brew link cbc --force
+          brew link coinutils --force
+          brew link osi --force
+          brew link clp --force
+          brew link cgl --force
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          cache-version: 4
+          cache-version: 1
           extra-packages: |
             any::rcmdcheck
-            cran/XML
+            any::remotes
+            any::maps
+            gurobi=?ignore
+            cplexAPI=?ignore
           needs: |
             check
+            coverage
+
+      - name: Install dependencies
+        run: |
+          options("install.packages.compile.from.source" = "yes")
+          remotes::install_cran("sf")
+          remotes::install_cran("terra")
+        shell: Rscript {0}
 
       - name: Session information
         run: |
@@ -70,6 +85,7 @@ jobs:
       - uses: r-lib/actions/check-r-package@v2
         with:
           upload-snapshots: true
+          upload-results: true
 
       - name: Show testthat output
         if: always()

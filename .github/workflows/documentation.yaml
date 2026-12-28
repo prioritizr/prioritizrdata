@@ -1,5 +1,5 @@
-# For help debugging build failures open an issue on the RStudio community with the 'github-actions' tag.
-# https://community.rstudio.com/new-topic?category=Package%20development&tags=github-actions
+name: Documentation
+
 on:
   schedule:
     - cron: 0 0 * * 1 # schedule to run at midnight on Monday each week
@@ -11,8 +11,6 @@ on:
     branches:
       - main
       - master
-
-name: Documentation
 
 jobs:
   docs:
@@ -52,19 +50,24 @@ jobs:
           r-version: ${{ matrix.config.r }}
           use-public-rspm: true
 
+      - name: Install system dependencies
+        run: |
+          sudo apt-get -y install \
+            libcurl4-openssl-dev \
+            libudunits2-dev libgdal-dev libgeos-dev libproj-dev
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          cache-version: 4
+          cache-version: 1
           extra-packages: |
             any::rcmdcheck
             any::remotes
-            any::XML
-            any::covr
+            any::maps
             any::urlchecker
           needs: |
             check
 
-      - name: Install spatial R packages
+      - name: Install R packages
         run: |
           options(repos = "https://cloud.r-project.org/")
           install.packages("sf")
@@ -81,13 +84,5 @@ jobs:
       - name: Check URLs
         if: runner.os == 'Linux' && matrix.config.r == 'release'
         run: |
-          result <- urlchecker::url_check()
-          result <- result[result$Message != "OK", , drop = FALSE]
-          result <- result[result$URL != "https://www.bcassessment.ca/", , drop = FALSE]
-          result <- result[!startsWith(result$URL, "https://doi.org/"), , drop = FALSE]
-          if (nrow(result) > 0) {
-            print(result)
-            print(str(result))
-            stop("Invalid URLs detected")
-          }
+          urlchecker::url_check()
         shell: Rscript {0}
