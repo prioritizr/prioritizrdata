@@ -1,7 +1,18 @@
 # Changelog
 
+## prioritizrdata 0.3.4
+
+- Release candidate for CRAN.
+- Update Washington dataset to specify public interest scores based on
+  Wikipedia page views from Mittermeier et al. (2021). In the previous
+  version, they were incorrectly derived from the total number of
+  observations.
+
 ## prioritizrdata 0.3.3
 
+CRAN release: 2026-06-11
+
+- Release candidate for CRAN.
 - Update Washington dataset with additional data for multi-objective
   optimization. In particular, it now contains data for vulnerable
   carbon and as well as feature weights derived from public interest

@@ -82,9 +82,8 @@ Available at
 ``` r
 # load packages
 library(terra)
-#> terra 1.9.27
 library(sf)
-#> Linking to GEOS 3.12.2, GDAL 3.9.3, PROJ 9.4.1; sf_use_s2() is TRUE
+#> Linking to GEOS 3.14.1, GDAL 3.13.4, PROJ 9.7.1; sf_use_s2() is TRUE
 
 # import data
 salt_pu <- get_salt_pu()

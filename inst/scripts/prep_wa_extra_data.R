@@ -244,7 +244,7 @@ int_data <-
 int_data <-
   int_data %>%
   dplyr::summarize(
-    interest = sum(total_ebird_observations_in_region, na.rm = TRUE),
+    interest = sum(sum_pageviews, na.rm = TRUE),
     .by = c("binomial", "family")
   ) %>%
   dplyr::filter(!is.na(family))
@@ -261,6 +261,7 @@ attr_data <-
 ## if any species are missing public interest data,
 ## then interpolate these based on average for all species in dataset
 if (any(is.na(attr_data$interest))) {
+  cat("interpolating data for", sum(is.na(attr_data$interest)), "species")
   attr_data <-
     attr_data %>%
     dplyr::left_join(
@@ -349,3 +350,6 @@ terra::writeRaster(
   NAflag = -1,
   overwrite = TRUE
 )
+
+# save session info
+sessioninfo::session_info(to_file = "inst/extdata/sessioninfo.txt")

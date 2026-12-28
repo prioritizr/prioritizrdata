@@ -53,11 +53,11 @@
 #'   The feature attribute data are a data frame ([tibble::tibble()]) object.
 #'   It contains taxonomic information for each feature
 #'   (i.e., layer in `get_wa_species()`) as well as estimates of
-#'   public interest (derived from Mittermeier _et al._ 2021) and
-#'   extinction risk (based on the methodology of Davis _et al._ 2018 and
-#'   and threat status classification data from IUCN 2025).
+#'   public interest (derived from Wikipedia page view from Mittermeier _et
+#'   al._ 2021) and extinction risk (based on the methodology of Davis _et al._
+#'   2018 and and threat status classification data from IUCN 2025).
 #'   Since Mittermeier _et al._ (2021)
-#'   did not contain public interest scores for all features,
+#'   did not contain page view data for all features,
 #'   scores were interpolated for features missing scores based on average
 #'   public interest score of features that belong to the same
 #'   taxonomic family. This object has the following columns:
