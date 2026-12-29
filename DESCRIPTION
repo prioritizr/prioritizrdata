@@ -1,6 +1,6 @@
 Package: prioritizrdata
 Type: Package
-Version: 0.3.3
+Version: 0.3.4
 Title: Conservation Planning Datasets
 Description: Conservation planning datasets for learning how to use the
     'prioritizr' package <https://CRAN.R-project.org/package=prioritizr>.
@@ -54,4 +54,4 @@ Collate:
     'wa_data.R'
     'deprecated.R'
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.0.0
+Config/roxygen2/version: 8.1.2

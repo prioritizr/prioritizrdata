@@ -1,5 +1,5 @@
-# For help debugging build failures open an issue on the RStudio community with the 'github-actions' tag.
-# https://community.rstudio.com/new-topic?category=Package%20development&tags=github-actions
+name: Ubuntu
+
 on:
   schedule:
     - cron: 0 0 * * 1 # schedule to run at midnight on Monday each week
@@ -12,21 +12,19 @@ on:
       - main
       - master
 
-name: Ubuntu
-
 jobs:
   R-CMD-check:
     runs-on: ${{ matrix.config.os }}
 
-    name: ${{ matrix.config.os }} (${{ matrix.config.r }}) (${{ matrix.config.pkgs }} packages)
+    name: ${{ matrix.config.os }} (${{ matrix.config.r }}) (${{ matrix.config.pkgs }})
 
     strategy:
       fail-fast: false
       matrix:
         config:
-          - {os: ubuntu-22.04, r: 'release', pkgs: 'all'}
-          - {os: ubuntu-22.04, r: 'devel', pkgs: 'all'}
-          - {os: ubuntu-22.04, r: 'devel', pkgs: 'depends only'}
+          - {os: ubuntu-latest, r: 'release', pkgs: 'all pkgs'}
+          - {os: ubuntu-latest, r: 'devel', pkgs: 'all pkgs'}
+          - {os: ubuntu-latest, r: 'devel', pkgs: 'depends only'}
 
     env:
       _R_REMOTES_NO_ERRORS_FROM_WARNINGS_: true
@@ -36,6 +34,7 @@ jobs:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       CI: true
       NOT_CRAN: true
+
 
     steps:
       # configure git to prevent it from automatically converting line-endings
@@ -56,20 +55,21 @@ jobs:
 
       - name: Install system dependencies
         run: |
-          sudo apt-get install libnlopt-dev coinor-libsymphony-dev
+          sudo apt-get -y install \
+            libcurl4-openssl-dev \
+            libudunits2-dev libgdal-dev libgeos-dev libproj-dev
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          cache-version: 4
+          cache-version: 1
           extra-packages: |
             any::rcmdcheck
             any::remotes
-            any::XML
-            any::covr
+            any::maps
           needs: |
             check
 
-      - name: Install spatial R packages
+      - name: Install R packages
         run: |
           options(repos = "https://cloud.r-project.org/")
           install.packages("sf")
@@ -83,36 +83,18 @@ jobs:
           sessioninfo::session_info(pkgs, include_base = TRUE)
         shell: Rscript {0}
 
-      - name: Set environmental variables for package checks
+      - name: Environmental variables
         if: matrix.config.pkgs == 'depends only'
         run: |
           echo "_R_CHECK_DEPENDS_ONLY_=true" >> $GITHUB_ENV
 
       - uses: r-lib/actions/check-r-package@v2
         with:
+          args: 'c("--no-manual", "--as-cran", "--no-build-vignettes")'
           upload-snapshots: true
+          upload-results: true
 
       - name: Show testthat output
         if: always()
         run: find check -name 'testthat.Rout*' -exec cat '{}' \; || true
         shell: bash
-
-      - name: Test coverage
-        if: runner.os == 'Linux' && matrix.config.r == 'release'
-        run: |
-          cov <- covr::package_coverage(
-            quiet = FALSE,
-            clean = FALSE,
-            install_path = file.path(normalizePath(Sys.getenv("RUNNER_TEMP"), winslash = "/"), "package")
-          )
-          covr::to_cobertura(cov)
-        shell: Rscript {0}
-
-      - uses: codecov/codecov-action@v4
-        if: runner.os == 'Linux' && matrix.config.r == 'release'
-        with:
-          fail_ci_if_error: ${{ github.event_name != 'pull_request' && true || false }}
-          file: ./cobertura.xml
-          plugin: noop
-          disable_search: true
-          token: ${{ secrets.CODECOV_TOKEN }}

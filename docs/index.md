@@ -51,12 +51,12 @@ publications. To cite the latest official version, please use:
 
 > Hanson JO, Schuster R, Morrell N, Strimas-Mackey M, Buenafe KCV, Watts
 > ME, Arcese P, Bennett J, Possingham HP (2026). prioritizrdata:
-> Conservation Planning Datasets. R package version 0.3.3. Available at
+> Conservation Planning Datasets. R package version 0.3.4. Available at
 > <https://CRAN.R-project.org/package=prioritizrdata>.
 
 Alternatively, to cite the latest development version, please use:
 
 > Hanson JO, Schuster R, Morrell N, Strimas-Mackey M, Buenafe KCV, Watts
 > ME, Arcese P, Bennett J, Possingham HP (2026). prioritizrdata:
-> Conservation Planning Datasets. R package version 0.3.3. Available at
+> Conservation Planning Datasets. R package version 0.3.4. Available at
 > <https://github.com/prioritizr/prioritizrdata>.

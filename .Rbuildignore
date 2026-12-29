@@ -18,3 +18,4 @@ spell.log
 README.Rmd
 WORDLIST
 ^\.github$
+inst/extdata/sessioninfo\.txt

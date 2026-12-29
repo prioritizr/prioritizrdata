@@ -34,13 +34,13 @@ Source:
 
 Hanson JO, Schuster R, Morrell N, Strimas-Mackey M, Buenafe KV, Watts
 ME, Arcese P, Bennett JR, Possingham HP (2026). *prioritizrdata:
-Conservation Planning Datasets*. R package version 0.3.3,
+Conservation Planning Datasets*. R package version 0.3.4,
 <https://prioritizr.github.io/prioritizrdata/>.
 
     @Manual{,
       title = {prioritizrdata: Conservation Planning Datasets},
       author = {Jeffrey O Hanson and Richard Schuster and Nina Morrell and Matthew Strimas-Mackey and Kristine Camille V Buenafe and Matthew E Watts and Peter Arcese and Joseph R Bennett and Hugh P Possingham},
       year = {2026},
-      note = {R package version 0.3.3},
+      note = {R package version 0.3.4},
       url = {https://prioritizr.github.io/prioritizrdata/},
     }

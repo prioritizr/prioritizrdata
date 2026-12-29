@@ -1,6 +1,6 @@
 Dear CRAN volunteers,
 
-Thank you for reviewing this submission. In particular, this submission is an update to the prioritizrdata package that is already on CRAN. It provides additional datasets and improved documentation.
+Thank you for reviewing this submission. In particular, this submission is an update to the prioritizrdata package that is already on CRAN. It provides an update to one of the datasets.
 
 Cheers,
 
@@ -20,8 +20,8 @@ Richard Schuster
 
 ## Test environments
 
-* [Ubuntu 24.04, R-release](https://github.com/prioritizr/prioritizrdata/actions?query=workflow%3AUbuntu)
-* [Ubuntu 24.04, R-devel](https://github.com/prioritizr/prioritizrdata/actions?query=workflow%3AUbuntu)
+* [Ubuntu 26.04, R-release](https://github.com/prioritizr/prioritizrdata/actions?query=workflow%3AUbuntu)
+* [Ubuntu 26.04, R-devel](https://github.com/prioritizr/prioritizrdata/actions?query=workflow%3AUbuntu)
 * [Mac OSX 15.7.4, R-release](https://github.com/prioritizr/prioritizrdata/actions?query=workflow%3A%22Mac+OSX%22)
 * [Windows Server 2025, R-release](https://github.com/prioritizr/prioritizrdata/actions?query=workflow%3AWindows)
 * Windows Server 2022 (x64), R-devel (win-builder)

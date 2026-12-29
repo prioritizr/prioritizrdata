@@ -111,13 +111,13 @@ The following functions are provided to import data:
   ([`tibble::tibble()`](https://tibble.tidyverse.org/reference/tibble.html))
   object. It contains taxonomic information for each feature (i.e.,
   layer in `get_wa_species()`) as well as estimates of public interest
-  (derived from Mittermeier *et al.* 2021) and extinction risk (based on
-  the methodology of Davis *et al.* 2018 and and threat status
-  classification data from IUCN 2025). Since Mittermeier *et al.* (2021)
-  did not contain public interest scores for all features, scores were
-  interpolated for features missing scores based on average public
-  interest score of features that belong to the same taxonomic family.
-  This object has the following columns:
+  (derived from Wikipedia page view from Mittermeier *et al.* 2021) and
+  extinction risk (based on the methodology of Davis *et al.* 2018 and
+  and threat status classification data from IUCN 2025). Since
+  Mittermeier *et al.* (2021) did not contain page view data for all
+  features, scores were interpolated for features missing scores based
+  on average public interest score of features that belong to the same
+  taxonomic family. This object has the following columns:
 
   feature
 
@@ -265,15 +265,15 @@ print(wa_attr)
 #> # A tibble: 396 × 6
 #>    feature                  binomial family order extinction_prob interest_score
 #>    <chr>                    <chr>    <chr>  <chr>           <dbl>          <dbl>
-#>  1 Recurvirostra americana… Recurvi… Recur… Char…          0.0009              0
-#>  2 Botaurus lentiginosus (… Botauru… Ardei… Pele…          0.0009              1
-#>  3 Botaurus lentiginosus (… Botauru… Ardei… Pele…          0.0009              1
-#>  4 Corvus brachyrhynchos (… Corvus … Corvi… Pass…          0.0009              0
-#>  5 Corvus brachyrhynchos (… Corvus … Corvi… Pass…          0.0009              0
-#>  6 Cinclus mexicanus (full) Cinclus… Cincl… Pass…          0.0009              0
-#>  7 Spinus tristis (breedin… Spinus … Fring… Pass…          0.0009              0
-#>  8 Spinus tristis (nonbree… Spinus … Fring… Pass…          0.0009              0
-#>  9 Falco sparverius (breed… Falco s… Falco… Falc…          0.0009           5281
-#> 10 Falco sparverius (nonbr… Falco s… Falco… Falc…          0.0009           5281
+#>  1 Recurvirostra americana… Recurvi… Recur… Char…          0.0009          14912
+#>  2 Botaurus lentiginosus (… Botauru… Ardei… Pele…          0.0009          22676
+#>  3 Botaurus lentiginosus (… Botauru… Ardei… Pele…          0.0009          22676
+#>  4 Corvus brachyrhynchos (… Corvus … Corvi… Pass…          0.0009         101934
+#>  5 Corvus brachyrhynchos (… Corvus … Corvi… Pass…          0.0009         101934
+#>  6 Cinclus mexicanus (full) Cinclus… Cincl… Pass…          0.0009          13843
+#>  7 Spinus tristis (breedin… Spinus … Fring… Pass…          0.0009         131146
+#>  8 Spinus tristis (nonbree… Spinus … Fring… Pass…          0.0009         131146
+#>  9 Falco sparverius (breed… Falco s… Falco… Falc…          0.0009         118423
+#> 10 Falco sparverius (nonbr… Falco s… Falco… Falc…          0.0009         118423
 #> # ℹ 386 more rows
 ```
